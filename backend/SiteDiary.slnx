@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SiteDiary.Api/SiteDiary.Api.csproj" />
+  <Project Path="SiteDiary.Data/SiteDiary.Data.csproj" />
+  <Project Path="SiteDiary.Services/SiteDiary.Services.csproj" />
+  <Project Path="SiteDiary.Tests/SiteDiary.Tests.csproj" />
+</Solution>

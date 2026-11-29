@@ -1,0 +1,16 @@
+D:\Site-Diary\backend\SiteDiary.Services\bin\Debug\net10.0\SiteDiary.Services.deps.json
+D:\Site-Diary\backend\SiteDiary.Services\bin\Debug\net10.0\SiteDiary.Services.dll
+D:\Site-Diary\backend\SiteDiary.Services\bin\Debug\net10.0\SiteDiary.Services.pdb
+D:\Site-Diary\backend\SiteDiary.Services\bin\Debug\net10.0\SiteDiary.Data.dll
+D:\Site-Diary\backend\SiteDiary.Services\bin\Debug\net10.0\SiteDiary.Data.pdb
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\SiteDiary.Services.csproj.AssemblyReference.cache
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\SiteDiary.Services.GeneratedMSBuildEditorConfig.editorconfig
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\SiteDiary.Services.AssemblyInfoInputs.cache
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\SiteDiary.Services.AssemblyInfo.cs
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\SiteDiary.Services.csproj.CoreCompileInputs.cache
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\SiteDiary.Services.sourcelink.json
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\SiteDiar.C04C2824.Up2Date
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\SiteDiary.Services.dll
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\refint\SiteDiary.Services.dll
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\SiteDiary.Services.pdb
+D:\Site-Diary\backend\SiteDiary.Services\obj\Debug\net10.0\ref\SiteDiary.Services.dll
