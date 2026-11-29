@@ -1,0 +1,12 @@
+D:\Site-Diary\backend\SiteDiary.Data\bin\Debug\net10.0\SiteDiary.Data.deps.json
+D:\Site-Diary\backend\SiteDiary.Data\bin\Debug\net10.0\SiteDiary.Data.dll
+D:\Site-Diary\backend\SiteDiary.Data\bin\Debug\net10.0\SiteDiary.Data.pdb
+D:\Site-Diary\backend\SiteDiary.Data\obj\Debug\net10.0\SiteDiary.Data.GeneratedMSBuildEditorConfig.editorconfig
+D:\Site-Diary\backend\SiteDiary.Data\obj\Debug\net10.0\SiteDiary.Data.AssemblyInfoInputs.cache
+D:\Site-Diary\backend\SiteDiary.Data\obj\Debug\net10.0\SiteDiary.Data.AssemblyInfo.cs
+D:\Site-Diary\backend\SiteDiary.Data\obj\Debug\net10.0\SiteDiary.Data.csproj.CoreCompileInputs.cache
+D:\Site-Diary\backend\SiteDiary.Data\obj\Debug\net10.0\SiteDiary.Data.sourcelink.json
+D:\Site-Diary\backend\SiteDiary.Data\obj\Debug\net10.0\SiteDiary.Data.dll
+D:\Site-Diary\backend\SiteDiary.Data\obj\Debug\net10.0\refint\SiteDiary.Data.dll
+D:\Site-Diary\backend\SiteDiary.Data\obj\Debug\net10.0\SiteDiary.Data.pdb
+D:\Site-Diary\backend\SiteDiary.Data\obj\Debug\net10.0\ref\SiteDiary.Data.dll
