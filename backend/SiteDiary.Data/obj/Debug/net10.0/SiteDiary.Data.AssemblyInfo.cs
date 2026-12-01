@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SiteDiary.Data")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6a90c48f1f3b6bec92711953e7f65633b5730b07")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d37ff9c1c6d952c6274d3a91f83a8b1d6a2401f7")]
 [assembly: System.Reflection.AssemblyProductAttribute("SiteDiary.Data")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SiteDiary.Data")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
