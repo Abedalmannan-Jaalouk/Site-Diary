@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using SiteDiary.Api.Filters;
 using SiteDiary.Data;
 using SiteDiary.Data.Entities;
+using SiteDiary.Data.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -70,6 +71,7 @@ app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    await DataSeeder.SeedAsync(app.Services);
 }
 
 app.UseHttpsRedirection();
