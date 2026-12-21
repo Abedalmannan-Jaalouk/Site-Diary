@@ -114,8 +114,17 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             entity.Property(i => i.CreatedAt)
                   .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-            entity.Property(i => i.RowVersion)
-                  .IsRowVersion();
+            if (Database.IsSqlServer())
+            {
+                entity.Property(i => i.RowVersion)
+                      .IsRowVersion();
+            }
+            else
+            {
+                entity.Property(i => i.RowVersion)
+                      .IsConcurrencyToken()
+                      .ValueGeneratedNever();
+            }
 
             entity.HasIndex(i => new { i.ProjectId, i.Status });
             entity.HasIndex(i => i.ReportId);

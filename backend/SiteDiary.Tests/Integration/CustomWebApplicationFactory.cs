@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using SiteDiary.Data;
 using SiteDiary.Data.Entities;
@@ -37,6 +38,7 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
             services.AddDbContext<AppDbContext>(options =>
             {
                 options.UseSqlite(_connection);
+                options.AddInterceptors(new SqliteRowVersionInterceptor());
             });
 
             var sp = services.BuildServiceProvider();
@@ -83,4 +85,36 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
             _connection?.Dispose();
         }
     }
+
+    private sealed class SqliteRowVersionInterceptor : SaveChangesInterceptor
+    {
+        public override ValueTask<InterceptionResult<int>> SavingChangesAsync(
+            DbContextEventData eventData,
+            InterceptionResult<int> result,
+            CancellationToken cancellationToken = default)
+        {
+            if (eventData.Context is null)
+                return ValueTask.FromResult(result);
+
+            foreach (var entry in eventData.Context.ChangeTracker.Entries<Issue>())
+            {
+                if (entry.State == EntityState.Added)
+                {
+                    var bytes = Guid.NewGuid().ToByteArray();
+                    entry.Entity.RowVersion = bytes;
+                    entry.Property(i => i.RowVersion).CurrentValue = bytes;
+                }
+                else if (entry.State == EntityState.Modified)
+                {
+                    var bytes = Guid.NewGuid().ToByteArray();
+                    entry.Entity.RowVersion = bytes;
+                    entry.Property(i => i.RowVersion).CurrentValue = bytes;
+                    entry.Property(i => i.RowVersion).IsModified = true;
+                }
+            }
+
+            return ValueTask.FromResult(result);
+        }
+    }
 }
+
