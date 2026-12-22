@@ -18,6 +18,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Database
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+builder.Services.AddScoped<IReportService, ReportService>();
+
+
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
     if (!string.IsNullOrWhiteSpace(connectionString))
@@ -171,6 +174,8 @@ app.MapGet("/api/auth/xsrf", (IAntiforgery antiforgery, HttpContext context) =>
 });
 
 app.MapSiteDiaryEndpoints();
+app.MapReportEndpoints();
+
 
 app.Run();
 
