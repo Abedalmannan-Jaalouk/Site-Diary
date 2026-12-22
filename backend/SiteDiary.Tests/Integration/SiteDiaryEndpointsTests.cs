@@ -108,6 +108,47 @@ public class SiteDiaryEndpointsTests(CustomWebApplicationFactory factory)
             new UpdateIssueStatusRequest(IssueStatus.Resolved, created.RowVersion));
         Assert.Equal(HttpStatusCode.Conflict, staleUpdate.StatusCode);
     }
+    [Fact]
+public async Task T06_ReportSummary_NonExistentProject_ReturnsNotFound()
+{
+    var client = await CreateAuthenticatedClientAsync("engineer1@example.test");
+
+    var response = await client.GetAsync("/api/projects/999999/reports/summary");
+
+    Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+}
+
+[Fact]
+public async Task T07_ReportExport_InvalidDateRange_ReturnsBadRequest()
+{
+    var client = await CreateAuthenticatedClientAsync("engineer1@example.test");
+    var (_, _, activeProjectId, _) = await SeedProjectsAndMembersAsync();
+
+    var response = await client.GetAsync(
+        $"/api/projects/{activeProjectId}/reports/export?from=2026-12-31&to=2026-12-01&format=csv");
+
+    Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+}
+
+[Fact]
+public async Task T08_ReportEndpoints_SummaryExportCsvAndIssuesBreakdown_Succeed()
+{
+    var client = await CreateAuthenticatedClientAsync("engineer1@example.test");
+    var (_, _, activeProjectId, _) = await SeedProjectsAndMembersAsync();
+
+    var summaryResponse = await client.GetAsync($"/api/projects/{activeProjectId}/reports/summary");
+    Assert.Equal(HttpStatusCode.OK, summaryResponse.StatusCode);
+
+    var csvResponse = await client.GetAsync(
+        $"/api/projects/{activeProjectId}/reports/export?from=2026-01-01&to=2026-12-31&format=csv");
+    Assert.Equal(HttpStatusCode.OK, csvResponse.StatusCode);
+    Assert.Equal("text/csv", csvResponse.Content.Headers.ContentType?.MediaType);
+
+    var breakdownResponse = await client.GetAsync($"/api/projects/{activeProjectId}/reports/issues-breakdown");
+    Assert.Equal(HttpStatusCode.OK, breakdownResponse.StatusCode);
+}
+
+
 
     private async Task<HttpClient> CreateAuthenticatedClientAsync(string email)
     {
